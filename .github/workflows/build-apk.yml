@@ -10,8 +10,8 @@ jobs:
       - name: Download source
         run: |
           curl -L -o src.zip https://harmonious-kangaroo-405451.netlify.app/fasora-mobile-src.zip
-          unzip -q src.zip
-          ls mobile
+          mkdir -p mobile && unzip -q src.zip -d mobile && ls mobile
+          ls
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
